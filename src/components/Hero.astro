@@ -1,0 +1,64 @@
+---
+import Picture from "./Picture.astro";
+import { clinic, facts } from "../data/clinic";
+---
+
+<section id="top" class="shell pt-12 pb-16 md:pt-20 md:pb-24">
+  <div class="grid items-end gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
+    <div>
+      <p class="eyebrow intro" style="--d:0ms">Стоматология в Челябинске с {clinic.since} года</p>
+
+      <h1 class="mt-6 text-[clamp(2.9rem,8vw,5.6rem)]">
+        <span class="intro block" style="--d:120ms">Не больно.</span>
+        <span class="intro block" style="--d:260ms">Не стыдно.</span>
+        <span class="intro block text-jade" style="--d:400ms">Не втридорога.</span>
+      </h1>
+
+      <p class="lead intro mt-7 max-w-lg" style="--d:540ms">
+        Клиника для тех, кто откладывал визит годами. Обезболиваем полностью,
+        показываем снимок на экране и фиксируем цену в договоре до начала лечения.
+      </p>
+
+      <div class="intro mt-9 flex flex-wrap gap-3" style="--d:640ms">
+        <a href="#booking" class="btn btn-solid">Записаться на осмотр</a>
+        <a href="#symptom" class="btn btn-ghost">Что у меня болит?</a>
+      </div>
+    </div>
+
+    <div class="intro" style="--d:300ms">
+      <Picture name="hero" class="aspect-[3/4] w-full" sizes="(max-width: 1024px) 100vw, 46vw" eager />
+    </div>
+  </div>
+
+  <!-- Цифры, которые снимают вопрос «а вы вообще нормальные?» -->
+  <dl class="mt-16 grid gap-x-8 gap-y-8 border-t border-[var(--line)] pt-10 sm:grid-cols-3">
+    {facts.map((f, i) => (
+      <div class="reveal" style={`--d:${i * 90}ms`}>
+        <dt class="figure text-jade">
+          {f.value}
+          {f.unit && <span class="ml-1.5 font-body text-[0.9rem] tracking-wide text-[var(--muted)]">{f.unit}</span>}
+        </dt>
+        <dd class="mt-3 max-w-[15rem] text-[0.95rem] text-[var(--muted)]">{f.label}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  /* Первый экран проявляется сам, без прокрутки: строки заголовка
+     выходят по очереди, поэтому его читают сверху вниз, а не разом. */
+  .intro {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: rise 900ms var(--ease) forwards;
+    animation-delay: var(--d, 0ms);
+  }
+
+  @keyframes rise {
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .intro { opacity: 1; transform: none; animation: none; }
+  }
+</style>

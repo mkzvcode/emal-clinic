@@ -1,0 +1,46 @@
+---
+import Picture from "./Picture.astro";
+import { visit } from "../data/clinic";
+---
+
+<section id="visit" class="scroll-mt-24 border-y border-[var(--line)] bg-shell py-16 md:py-24">
+  <div class="shell">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:items-end">
+      <div>
+        <p class="eyebrow reveal">Первый визит</p>
+        <h2 class="reveal mt-5 text-[clamp(2rem,4.4vw,3.4rem)]" style="--d:80ms">
+          Сорок минут,<br />после которых всё понятно
+        </h2>
+      </div>
+      <p class="lead reveal max-w-md" style="--d:160ms">
+        На первом приёме мы ничего не лечим и ни к чему не подталкиваем.
+        Вы уходите с планом, ценой и снимком на руках — решение принимаете дома.
+      </p>
+    </div>
+
+    <!-- Шаги идут по времени приёма, поэтому пронумерованы: порядок здесь
+         несёт смысл, а не украшает. -->
+    <ol class="mt-14 grid gap-y-10 md:grid-cols-3 md:gap-x-8 lg:grid-cols-5 lg:gap-x-5">
+      {visit.map((s, i) => (
+        <li class="reveal relative" style={`--d:${i * 80}ms`}>
+          <div class="flex items-baseline gap-3 border-t-2 border-jade pt-4">
+            <span class="font-display text-[1.9rem] leading-none text-jade">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span class="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-[var(--muted)]">
+              {s.time}
+            </span>
+          </div>
+          <h3 class="mt-4 text-[1.35rem]">{s.title}</h3>
+          <p class="mt-2.5 text-[0.95rem] text-[var(--muted)]">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+
+    <Picture
+      name="room"
+      class="reveal mt-16 aspect-[16/9] w-full"
+      sizes="(max-width: 1240px) 100vw, 1200px"
+    />
+  </div>
+</section>

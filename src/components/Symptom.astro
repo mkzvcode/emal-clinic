@@ -1,0 +1,128 @@
+---
+/*
+  Подбор от симптома к решению.
+
+  Человек почти никогда не знает, что ему нужна «профессиональная гигиена
+  полости рта». Зато он точно знает, что у него кровит десна. Поэтому вход
+  в прайс сделан через жалобу, а не через название услуги.
+*/
+import { symptoms } from "../data/clinic";
+---
+
+<section id="symptom" class="shell scroll-mt-24 py-16 md:py-24">
+  <div class="max-w-2xl">
+    <p class="eyebrow reveal">Подбор</p>
+    <h2 class="reveal mt-5 text-[clamp(2rem,4.4vw,3.4rem)]" style="--d:80ms">
+      Что вас беспокоит?
+    </h2>
+    <p class="lead reveal mt-6" style="--d:160ms">
+      Выберите, что ближе к вашей ситуации — покажем, что с этим делают,
+      сколько это стоит и сколько займёт.
+    </p>
+  </div>
+
+  <div class="reveal mt-10 flex flex-wrap gap-2.5" style="--d:220ms">
+    {symptoms.map((s, i) => (
+      <button
+        type="button"
+        class="chip"
+        data-symptom={s.id}
+        aria-pressed={i === 0 ? "true" : "false"}
+      >
+        {s.label}
+      </button>
+    ))}
+  </div>
+
+  <div class="reveal mt-8" style="--d:280ms">
+    {symptoms.map((s, i) => (
+      <article
+        class="panel card p-7 md:p-10"
+        data-panel={s.id}
+        hidden={i !== 0}
+      >
+        <div class="grid gap-8 md:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] md:gap-12">
+          <div>
+            {s.urgent && (
+              <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-amber/12 px-3 py-1.5 text-[0.75rem] font-bold uppercase tracking-[0.12em] text-amber">
+                <span class="pulse h-1.5 w-1.5 rounded-full bg-amber"></span>
+                Примем сегодня
+              </p>
+            )}
+            <h3 class="text-[clamp(1.5rem,2.6vw,2rem)]">{s.verdict}</h3>
+            <p class="mt-5 text-[1.02rem] text-[var(--muted)]">{s.action}</p>
+          </div>
+
+          <dl class="grid content-start gap-5 border-t border-[var(--line)] pt-6 md:border-l md:border-t-0 md:pl-10 md:pt-0">
+            <div>
+              <dt class="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-[var(--muted)]">Стоимость</dt>
+              <dd class="font-display mt-1.5 text-[1.9rem] leading-none text-jade">{s.price}</dd>
+            </div>
+            <div>
+              <dt class="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-[var(--muted)]">Сколько займёт</dt>
+              <dd class="font-display mt-1.5 text-[1.9rem] leading-none">{s.time}</dd>
+            </div>
+            <a href="#booking" class="btn btn-solid mt-1 w-full">Записаться</a>
+          </dl>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .chip {
+    padding: 0.7rem 1.15rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 220ms var(--ease), color 220ms var(--ease),
+      border-color 220ms var(--ease);
+  }
+  .chip:hover { border-color: var(--color-jade); color: var(--color-jade); }
+  .chip[aria-pressed="true"] {
+    background: var(--color-jade);
+    border-color: var(--color-jade);
+    color: var(--color-sand);
+  }
+
+  .panel[hidden] { display: none; }
+  .panel { animation: fade 380ms var(--ease); }
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .pulse { animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel { animation: none; }
+    .pulse { animation: none; }
+  }
+</style>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>("[data-symptom]");
+  const panels = document.querySelectorAll<HTMLElement>("[data-panel]");
+
+  for (const chip of chips) {
+    chip.addEventListener("click", () => {
+      const id = chip.dataset.symptom;
+
+      for (const c of chips) {
+        c.setAttribute("aria-pressed", String(c === chip));
+      }
+      for (const p of panels) {
+        p.hidden = p.dataset.panel !== id;
+      }
+    });
+  }
+</script>

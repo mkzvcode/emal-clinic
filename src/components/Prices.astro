@@ -1,0 +1,49 @@
+---
+import Picture from "./Picture.astro";
+import { services, guarantees } from "../data/clinic";
+---
+
+<section id="prices" class="scroll-mt-24 border-y border-[var(--line)] bg-shell py-16 md:py-24">
+  <div class="shell">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-end">
+      <div>
+        <p class="eyebrow reveal">Услуги и цены</p>
+        <h2 class="reveal mt-5 text-[clamp(2rem,4.4vw,3.4rem)]" style="--d:80ms">
+          Цены без звёздочек
+        </h2>
+      </div>
+      <p class="lead reveal max-w-md" style="--d:160ms">
+        Это те суммы, которые вы заплатите. Если по снимку выяснится, что нужна
+        другая работа, врач согласует её отдельно — до того, как начнёт.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map((s, i) => (
+        <article class="card card-lift reveal flex flex-col overflow-hidden" style={`--d:${i * 80}ms`}>
+          <Picture name={s.key as any} class="aspect-[4/3] !rounded-none w-full" sizes="(max-width: 640px) 100vw, 25vw" />
+
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="text-[1.35rem]">{s.title}</h3>
+            <p class="mt-2.5 flex-1 text-[0.93rem] text-[var(--muted)]">{s.text}</p>
+
+            <div class="mt-6 flex items-baseline justify-between gap-3 border-t border-[var(--line)] pt-4">
+              <span class="font-display text-[1.55rem] leading-none text-jade">{s.price}</span>
+              <span class="text-[0.8rem] text-[var(--muted)]">{s.time}</span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Гарантии: три обещания, которые проверяются договором -->
+    <div class="mt-16 grid gap-x-10 gap-y-8 border-t border-[var(--line)] pt-10 sm:grid-cols-3">
+      {guarantees.map((g, i) => (
+        <div class="reveal" style={`--d:${i * 90}ms`}>
+          <p class="figure text-amber">{g.title}</p>
+          <p class="mt-3 max-w-[16rem] text-[0.95rem] text-[var(--muted)]">{g.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

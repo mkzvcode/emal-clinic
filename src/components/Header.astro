@@ -1,0 +1,57 @@
+---
+import { clinic } from "../data/clinic";
+
+const nav = [
+  { href: "#fears", label: "Почему не страшно" },
+  { href: "#visit", label: "Первый визит" },
+  { href: "#prices", label: "Цены" },
+  { href: "#doctors", label: "Врачи" },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--line-soft)] bg-[color-mix(in_srgb,var(--color-sand)_88%,transparent)] backdrop-blur-md">
+  <div class="shell flex min-h-[4.5rem] items-center justify-between gap-4">
+    <a href="#top" class="flex items-baseline gap-2 no-underline text-ink">
+      <span class="font-display text-2xl leading-none">{clinic.name}</span>
+      <span class="hidden text-[0.68rem] uppercase tracking-[0.2em] text-[var(--muted)] sm:inline">
+        {clinic.tagline}
+      </span>
+    </a>
+
+    <nav aria-label="Разделы" class="hidden items-center gap-7 lg:flex">
+      {nav.map((i) => (
+        <a
+          href={i.href}
+          class="text-[0.92rem] text-[var(--muted)] no-underline transition-colors duration-200 hover:text-jade"
+        >
+          {i.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a href={clinic.phoneHref} class="hidden text-[0.95rem] font-semibold no-underline text-ink md:inline">
+        {clinic.phone}
+      </a>
+
+      <!-- На узком экране номер не помещается, но звонок здесь — главное
+           действие: оставляем его иконкой, а не прячем совсем. -->
+      <a
+        href={clinic.phoneHref}
+        aria-label={`Позвонить ${clinic.phone}`}
+        class="grid h-[2.9rem] w-[2.9rem] place-items-center rounded-full border border-[var(--line)] text-ink transition-colors duration-200 hover:border-jade hover:text-jade md:hidden"
+      >
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path
+            d="M4.6 2.5h2.8l1.4 3.5-1.7 1a9.5 9.5 0 0 0 4.4 4.4l1-1.7 3.5 1.4v2.8c0 .9-.7 1.6-1.6 1.6A13.2 13.2 0 0 1 3 4.1c0-.9.7-1.6 1.6-1.6Z"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+
+      <a href="#booking" class="btn btn-solid !min-h-[2.9rem] !px-5 text-[0.9rem]">Записаться</a>
+    </div>
+  </div>
+</header>

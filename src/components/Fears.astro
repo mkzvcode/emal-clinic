@@ -1,0 +1,81 @@
+---
+import Picture from "./Picture.astro";
+import { fears } from "../data/clinic";
+---
+
+<section id="fears" class="shell scroll-mt-24 py-16 md:py-24">
+  <div class="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <p class="eyebrow reveal">Почему не страшно</p>
+      <h2 class="reveal mt-5 text-[clamp(2rem,4.4vw,3.4rem)]" style="--d:80ms">
+        К стоматологу не идут<br />не из-за денег
+      </h2>
+      <p class="lead reveal mt-6 max-w-md" style="--d:160ms">
+        Мешают четыре конкретных страха. Мы знаем какие — и построили приём так,
+        чтобы каждый из них не сбылся.
+      </p>
+
+      <Picture
+        name="explain"
+        class="reveal mt-10 hidden aspect-[4/5] w-full lg:block"
+        sizes="40vw"
+      />
+    </div>
+
+    <!-- content-start: иначе строки растянутся под высоту левой колонки
+         и между карточками появятся огромные пустоты. -->
+    <ul class="grid content-start gap-3">
+      {fears.map((f, i) => (
+        <li class="reveal" style={`--d:${i * 90}ms`}>
+          <details class="card group overflow-hidden">
+            <summary
+              class="flex cursor-pointer list-none items-start gap-5 p-6 md:p-7"
+            >
+              <span
+                class="mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[var(--line)] text-jade transition-transform duration-300 group-open:rotate-45"
+                aria-hidden="true"
+              >
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </span>
+
+              <span class="min-w-0">
+                <span class="block font-display text-[1.3rem] leading-tight text-[var(--muted)]">
+                  {f.fear}
+                </span>
+                <span class="mt-2 block text-[1.02rem] font-semibold">{f.answer}</span>
+              </span>
+            </summary>
+
+            <p class="ml-[3rem] max-w-prose px-6 pb-7 text-[0.98rem] text-[var(--muted)] md:px-7">
+              {f.detail}
+            </p>
+          </details>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Убираем стрелку у <details> в Safari и Chrome */
+  summary::-webkit-details-marker { display: none; }
+  summary::marker { content: ""; }
+
+  /* Плавное раскрытие: высота анимируется через grid-строку,
+     потому что height:auto анимировать нельзя. */
+  details p {
+    display: block;
+  }
+  details[open] p {
+    animation: unfold 420ms var(--ease);
+  }
+  @keyframes unfold {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details[open] p { animation: none; }
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+import "../styles/global.css";
+import { clinic } from "../data/clinic";
+
+type Props = { title: string; description: string };
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f1ebe3" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Dentist",
+        name: `Стоматология «${clinic.name}»`,
+        telephone: clinic.phone,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: clinic.city,
+          streetAddress: clinic.address,
+        },
+        openingHours: "Mo-Su 09:00-21:00",
+      })}
+    />
+  </head>
+
+  <body>
+    <slot />
+
+    <script>
+      // Начальное состояние появления вешаем классом на <html>: без JS
+      // блоки просто видны сразу, а не остаются прозрачными навсегда.
+      document.documentElement.classList.add("js");
+
+      const items = document.querySelectorAll<HTMLElement>(".reveal");
+      const motionOk = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!motionOk) {
+        items.forEach((el) => el.classList.add("seen"));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (!e.isIntersecting) continue;
+              e.target.classList.add("seen");
+              io.unobserve(e.target);
+            }
+          },
+          { rootMargin: "0px 0px -12% 0px", threshold: 0.05 }
+        );
+        items.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

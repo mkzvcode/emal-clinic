@@ -1,0 +1,120 @@
+---
+import { clinic } from "../data/clinic";
+---
+
+<section id="booking" class="scroll-mt-24 border-t border-[var(--line)] bg-ink py-16 text-sand md:py-24">
+  <div class="shell grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-20">
+    <div>
+      <p class="reveal text-[0.72rem] font-bold uppercase tracking-[0.18em] text-amber">Запись</p>
+      <h2 class="reveal mt-5 text-[clamp(2rem,4.4vw,3.4rem)]" style="--d:80ms">
+        Начните с осмотра
+      </h2>
+      <p class="reveal mt-6 max-w-md text-[1.05rem] text-sand/70" style="--d:160ms">
+        Осмотр со снимком — 900 ₽. По итогу получаете план лечения с ценами
+        и забираете его с собой. Лечить в этот же день не обязательно.
+      </p>
+
+      <dl class="reveal mt-10 grid gap-5 border-t border-sand/15 pt-8 text-[0.95rem]" style="--d:220ms">
+        <div class="flex gap-4">
+          <dt class="w-24 shrink-0 text-sand/50">Телефон</dt>
+          <dd><a href={clinic.phoneHref} class="font-semibold text-sand no-underline">{clinic.phone}</a></dd>
+        </div>
+        <div class="flex gap-4">
+          <dt class="w-24 shrink-0 text-sand/50">Адрес</dt>
+          <dd>{clinic.address}</dd>
+        </div>
+        <div class="flex gap-4">
+          <dt class="w-24 shrink-0 text-sand/50">Часы</dt>
+          <dd>{clinic.hours}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <form class="reveal grid gap-4" style="--d:120ms" novalidate>
+      <label class="grid gap-2">
+        <span class="text-[0.8rem] uppercase tracking-[0.1em] text-sand/50">Как вас зовут</span>
+        <input type="text" name="name" placeholder="Имя" required />
+      </label>
+
+      <label class="grid gap-2">
+        <span class="text-[0.8rem] uppercase tracking-[0.1em] text-sand/50">Телефон</span>
+        <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required />
+      </label>
+
+      <label class="grid gap-2">
+        <span class="text-[0.8rem] uppercase tracking-[0.1em] text-sand/50">Что беспокоит</span>
+        <textarea name="note" rows="3" placeholder="Можно в двух словах — или оставить пустым"></textarea>
+      </label>
+
+      <button type="submit" class="btn btn-amber mt-2">Записаться на осмотр</button>
+
+      <p class="text-[0.82rem] leading-relaxed text-sand/45">
+        Перезвоним в течение 15 минут в рабочее время и подберём удобное время.
+        Форма демонстрационная: заявка никуда не уходит.
+      </p>
+    </form>
+  </div>
+</section>
+
+<style>
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.95rem 1.1rem;
+    border: 1px solid rgba(241, 235, 227, 0.18);
+    border-radius: 0.9rem;
+    background: rgba(241, 235, 227, 0.05);
+    color: var(--color-sand);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: border-color 220ms var(--ease), background 220ms var(--ease);
+  }
+  input::placeholder,
+  textarea::placeholder { color: rgba(241, 235, 227, 0.35); }
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--color-amber);
+    background: rgba(241, 235, 227, 0.09);
+  }
+  textarea { resize: vertical; }
+
+  .btn-amber {
+    background: var(--color-amber);
+    color: var(--color-ink);
+  }
+  .btn-amber:hover { background: #d99a3d; }
+
+  :global(#booking :focus-visible) {
+    outline-color: var(--color-amber);
+  }
+</style>
+
+<script>
+  // Форма демонстрационная: показываем подтверждение вместо отправки,
+  // чтобы кнопка не выглядела сломанной.
+  const form = document.querySelector<HTMLFormElement>("#booking form");
+  const btn = form?.querySelector<HTMLButtonElement>("button[type=submit]");
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!btn) return;
+
+    const name = form.querySelector<HTMLInputElement>("[name=name]");
+    const phone = form.querySelector<HTMLInputElement>("[name=phone]");
+
+    if (!name?.value.trim() || !phone?.value.trim()) {
+      btn.textContent = "Заполните имя и телефон";
+      setTimeout(() => (btn.textContent = "Записаться на осмотр"), 2200);
+      return;
+    }
+
+    btn.textContent = "Заявка принята";
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = "Записаться на осмотр";
+      btn.disabled = false;
+      form.reset();
+    }, 2600);
+  });
+</script>

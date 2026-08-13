@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@import "@fontsource/alice/cyrillic-400.css";
+@import "@fontsource/alice/latin-400.css";
+@import "@fontsource-variable/manrope/index.css";
+
+/*
+  ДИЗАЙН-СИСТЕМА «ЭМАЛЬ» — пять цветов, у каждого одна работа.
+
+  Клиника продаёт не лечение, а спокойствие: главный барьер пациента —
+  страх, а не цена. Поэтому в палитре нет ни белого кафеля, ни
+  «больничного» голубого — это цвета, от которых людям тревожно.
+
+  1. sand   тёплый песок      — фон всего сайта, вместо стерильно-белого
+  2. ink    тёмно-зелёный     — весь текст, почти чёрный, но мягче чёрного
+  3. jade   приглушённый нефрит — действие: кнопки, ссылки, активные состояния
+  4. amber  тёплое золото     — доверие: гарантия, цены, срок службы
+  5. shell  светлая ракушка   — подложки карточек, на полтона темнее фона
+
+  Больше цветов в макете нет. Всё остальное — прозрачности ink.
+*/
+@theme {
+  --color-sand: #f1ebe3;
+  --color-ink: #1b2420;
+  --color-jade: #2e6b57;
+  --color-amber: #c98b2e;
+  --color-shell: #e4dace;
+
+  --font-display: "Alice", Georgia, serif;
+  --font-body: "Manrope Variable", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  :root {
+    --muted: rgba(27, 36, 32, 0.62);
+    --line: rgba(27, 36, 32, 0.14);
+    --line-soft: rgba(27, 36, 32, 0.08);
+
+    /* Медленно и без рывков: резкие движения на сайте клиники
+       читаются как тревога — ровно то, что мы убираем. */
+    --ease: cubic-bezier(0.22, 0.68, 0.31, 1);
+    --slow: 720ms;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-sand);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p { margin: 0; }
+
+  img { display: block; max-width: 100%; }
+
+  ::selection {
+    background: var(--color-jade);
+    color: var(--color-sand);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-jade);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .shell {
+    width: min(100% - 2.5rem, 1240px);
+    margin-inline: auto;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-jade);
+  }
+
+  .lead {
+    font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+    color: var(--muted);
+  }
+
+  /* Крупная цифра: цены, сроки, гарантия. Цифры выровнены по колонкам. */
+  .figure {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding-inline: 1.6rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 240ms var(--ease), color 240ms var(--ease),
+      border-color 240ms var(--ease), transform 240ms var(--ease);
+  }
+  .btn:hover { transform: translateY(-2px); }
+
+  .btn-solid { background: var(--color-jade); color: var(--color-sand); }
+  .btn-solid:hover { background: #245646; }
+
+  .btn-ghost { border-color: var(--line); color: var(--color-ink); }
+  .btn-ghost:hover { border-color: var(--color-jade); color: var(--color-jade); }
+
+  .card {
+    background: var(--color-shell);
+    border: 1px solid var(--line-soft);
+    border-radius: 1.5rem;
+    transition: transform 320ms var(--ease), box-shadow 320ms var(--ease);
+  }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -28px rgba(27, 36, 32, 0.5);
+  }
+
+  /* Фото: пока грузится настоящее, виден размытый кадр из манифеста. */
+  .ph {
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    border-radius: 1.5rem;
+  }
+  .ph img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 600ms var(--ease);
+  }
+  .ph img.ready { opacity: 1; }
+}
+
+@layer utilities {
+  /* Появление при прокрутке. Начальное состояние ставится только при
+     включённом JS: иначе без скриптов страница осталась бы пустой. */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease);
+    transition-delay: var(--d, 0ms);
+  }
+  .js .reveal.seen {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .btn:hover, .card-lift:hover { transform: none; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

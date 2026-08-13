@@ -1,0 +1,22 @@
+---
+import { clinic } from "../data/clinic";
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-ink pb-12 text-sand/50">
+  <div class="shell border-t border-sand/12 pt-10">
+    <div class="flex flex-wrap items-baseline justify-between gap-6 text-[0.88rem]">
+      <div class="flex items-baseline gap-2.5">
+        <span class="font-display text-xl text-sand">{clinic.name}</span>
+        <span class="text-[0.68rem] uppercase tracking-[0.2em]">{clinic.tagline}</span>
+      </div>
+
+      <p class="max-w-md">
+        Демонстрационный проект: клиника «Эмаль» вымышленная, контакты и
+        лицензия не настоящие. Дизайн и код — MKZV WEB.
+      </p>
+
+      <p>© {year}, {clinic.city}</p>
+    </div>
+  </div>
+</footer>
